@@ -342,21 +342,21 @@ public final class LazyHatchHelper {
                 buildHatchBoxed(    VoltageTier.MAX,        ItemList.Wireless_Hatch_Energy_MAX.get(1),        HatchAmperes.AMP_2_A,     HatchType.WirelessEnergyHatch),
 
                 // 2A dynamoWireless
-                buildHatchBoxed(    VoltageTier.ULV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.LV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.MV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.HV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.EV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.IV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.LuV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.ZPM, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UV, compatibleIS,        HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UHV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UEV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UIV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UMV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.UXV, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
-                buildHatchBoxed(    VoltageTier.MAX, compatibleIS,       HatchAmperes.AMP_2_A,     HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.ULV, registeredDynamo(WirelessHatchMore.dynamoMulti_ULV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.LV, registeredDynamo(WirelessHatchMore.dynamoMulti_LV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.MV, registeredDynamo(WirelessHatchMore.dynamoMulti_MV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.HV, registeredDynamo(WirelessHatchMore.dynamoMulti_HV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.EV, registeredDynamo(WirelessHatchMore.dynamoMulti_EV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.IV, registeredDynamo(WirelessHatchMore.dynamoMulti_IV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.LuV, registeredDynamo(WirelessHatchMore.dynamoMulti_LuV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.ZPM, registeredDynamo(WirelessHatchMore.dynamoMulti_ZPM_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UV, registeredDynamo(WirelessHatchMore.dynamoMulti_UV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UHV, registeredDynamo(WirelessHatchMore.dynamoMulti_UHV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UEV, registeredDynamo(WirelessHatchMore.dynamoMulti_UEV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UIV, registeredDynamo(WirelessHatchMore.dynamoMulti_UIV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UMV, registeredDynamo(WirelessHatchMore.dynamoMulti_UMV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.UXV, registeredDynamo(WirelessHatchMore.dynamoMulti_UXV_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
+                buildHatchBoxed(VoltageTier.MAX, registeredDynamo(WirelessHatchMore.dynamoMulti_MAX_2), HatchAmperes.AMP_2_A, HatchType.WirelessDynamoHatch),
 
                 // 4A energy
                 buildHatchBoxed(    VoltageTier.LV,         WirelessHatchMore.energyMulti_LV_4.get(1),                         HatchAmperes.AMP_4_A,     HatchType.WirelessEnergyHatch ),
@@ -558,4 +558,7 @@ public final class LazyHatchHelper {
         // endregion
     }
 
+    private static ItemStack registeredDynamo(WirelessHatchMore hatch) {
+        return hatch.hasBeenSet() ? hatch.get(1) : compatibleIS;
+    }
 }

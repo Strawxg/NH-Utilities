@@ -203,6 +203,7 @@ nhu.tooltips.eggMachine.info16=§3神说....要憋憋...憋憋完了(123
 Lang.helper.local.lang=zh_CN
 Hatch.wireless.energy.name=%s安%s无线能源仓
 Hatch.wireless.dynamo.name=%s安%s无线动力仓
+Hatch.wireless.dynamo.nocurrent.name=%s无线动力仓
 hatch.energymulti04.tier.01=4安LV能源仓
 hatch.energymulti16.tier.01=16安LV能源仓
 hatch.energymulti64.tier.01=64安LV能源仓
@@ -225,6 +226,9 @@ Machine.InfoData.Parallel=最大并行
 Hatch.InfoData.desc.wireless.1=将能量存储于全局网络中，上限为2^(2^31)EU.
 Hatch.InfoData.desc.wireless.2=不连接导线，此方块可以从网络中抽取EU.
 Hatch.InfoData.desc.wireless.3=通量:
+Hatch.InfoData.dynamo.deposit=将发电设备产生的 EU 定期存入无线网络，不连接导线。
+Hatch.InfoData.dynamo.rating=电压 × 最大电流：
+Hatch.InfoData.dynamo.throughput=最大吞吐量：
 
 # Chat In Game
 chat.nhutilities.1=好像无事发生...

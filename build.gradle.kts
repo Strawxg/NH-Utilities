@@ -23,7 +23,7 @@ val Project.isCiEnvironment
 fun gtnhdev(name: String) = elytraModpackVersion.gtnhdev(name)
 
 dependencies {
-    elytraModpackVersion.gtnhVersion = "2.9.0-beta-1"
+    elytraModpackVersion.gtnhVersion = "2.9.2"
 
     implementation(gtnhdev("GT5-Unofficial"))
     implementation(gtnhdev("NewHorizonsCoreMod"))
@@ -38,7 +38,9 @@ dependencies {
     implementation(gtnhdev("Eternal-Singularity"))
     implementation(gtnhdev("Universal-Singularities"))
     implementation(gtnhdev("WarpTheory"))
-    implementation(gtnhdev("Mobs-Info"))
+    // 2.9.2 起 Mobs-Info 移出整合包 github_mods（外部模组名为 "Mobs Info"），
+    // 这里沿用 GT5-Unofficial 5.09.54.277 声明的开发坐标，保证编译与运行时一致。
+    implementation("com.github.GTNewHorizons:Mobs-Info:0.6.0-GTNH:dev")
     implementation(gtnhdev("Jabba"))
     // Todo 与巫术相关插件问题较大 2.9.+解决
     implementation(gtnhdev("ThaumicTinkerer")) { isTransitive = false }

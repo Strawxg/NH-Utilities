@@ -38,6 +38,7 @@ public class Config {
     public static boolean enableModifyWirelessHatchTexture = true;
     public static boolean enableBanOriginalWirelessRecipes = true;
     public static boolean enableOldRecipesOfWirelessHatch = false;
+    public static boolean enableRestoreOldWirelessDynamo = true;
     public static boolean enableWirelessDataHatchOrComputationHatch = true;
     // endregion
 
@@ -315,6 +316,15 @@ public class Config {
                 CATEGORY_WIRELESS,
                 enableOldRecipesOfWirelessHatch,
                 "enable Old Recipes Of Wireless Hatch");
+
+            enableRestoreOldWirelessDynamo = configuration.getBoolean(
+                "enableRestoreOldWirelessDynamo",
+                CATEGORY_WIRELESS,
+                enableRestoreOldWirelessDynamo,
+                "Add NHU ULV-MAX 2A wireless dynamos with standard recipes. Research stops at UXV. Requires enableWirelessHatchMore. "
+                    + "Set enableBanOriginalWirelessRecipes=false to also allow the 2.7.4 research route. "
+                    + "Match client and server settings. Back up the world before disabling either option: "
+                    + "machines and items may be lost. No automatic migration or removal.");
 
             enableAlwaysDisplayRecipeOwner = configuration.getBoolean(
                 "enableAlwaysDisplayRecipeOwner",

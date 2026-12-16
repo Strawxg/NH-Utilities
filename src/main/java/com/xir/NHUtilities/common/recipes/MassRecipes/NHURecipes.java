@@ -3,11 +3,13 @@ package com.xir.NHUtilities.common.recipes.MassRecipes;
 import static com.brandon3055.draconicevolution.common.ModBlocks.draconiumBlock;
 import static com.brandon3055.draconicevolution.common.ModBlocks.infusedObsidian;
 import static com.xir.NHUtilities.common.api.NHURecipeConstants.INGOT;
+import static com.xir.NHUtilities.config.Config.enableBanOriginalWirelessRecipes;
 import static com.xir.NHUtilities.config.Config.enableDebugMaintenanceHatchRecipe;
 import static com.xir.NHUtilities.config.Config.enableEggMachine;
 import static com.xir.NHUtilities.config.Config.enableEternityVial;
 import static com.xir.NHUtilities.config.Config.enableLunchBoxPlus;
 import static com.xir.NHUtilities.config.Config.enableOldRecipesOfWirelessHatch;
+import static com.xir.NHUtilities.config.Config.enableRestoreOldWirelessDynamo;
 import static com.xir.NHUtilities.config.Config.enableWirelessDataHatchOrComputationHatch;
 import static com.xir.NHUtilities.config.Config.enableWirelessHatchMore;
 import static com.xir.NHUtilities.utils.CommonUtil.copyAmount;
@@ -68,6 +70,7 @@ public class NHURecipes {
             WirelessCoverRecipes.loadRecipes();
             if (enableOldRecipesOfWirelessHatch) WirelessHatchRecipeOld.loadRecipes();
             WirelessHatchRecipe.loadRecipes();
+            if (enableRestoreOldWirelessDynamo && !enableBanOriginalWirelessRecipes) LegacyDynamoRecipes.loadResearch();
         }
         if (enableWirelessDataHatchOrComputationHatch) dataHatchOrComputationHatch();
         if (enableDebugMaintenanceHatchRecipe) debugMaintenance();

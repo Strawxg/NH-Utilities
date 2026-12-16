@@ -204,6 +204,7 @@ nhu.tooltips.eggMachine.info16=§3God said.... Hold back... The suffocation is o
 Lang.helper.local.lang=en_US
 Hatch.wireless.energy.name=%s %sA Wireless Energy Hatch
 Hatch.wireless.dynamo.name=%s %sA Wireless Dynamo Hatch
+Hatch.wireless.dynamo.nocurrent.name=%s Wireless Dynamo Hatch
 hatch.energymulti04.tier.01=LV 4A Energy Hatch 
 hatch.energymulti16.tier.01=LV 16A Energy Hatch 
 hatch.energymulti64.tier.01=LV 64A Energy Hatch 
@@ -226,6 +227,9 @@ Machine.InfoData.Parallel=Parallel
 Hatch.InfoData.desc.wireless.1=Stores energy globally in a network, up to 2^(2^31) EU.
 Hatch.InfoData.desc.wireless.2=Does not connect to wires. This block withdraws EU from the network.
 Hatch.InfoData.desc.wireless.3=Throughput:
+Hatch.InfoData.dynamo.deposit=Periodically deposits generated EU into the wireless network. Does not connect to wires.
+Hatch.InfoData.dynamo.rating=Voltage × max amperage:
+Hatch.InfoData.dynamo.throughput=Max throughput:
 
 # Chat In Game
 chat.nhutilities.1=It seems like nothing happened...

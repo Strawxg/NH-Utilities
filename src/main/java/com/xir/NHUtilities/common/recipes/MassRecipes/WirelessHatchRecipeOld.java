@@ -1,7 +1,6 @@
 package com.xir.NHUtilities.common.recipes.MassRecipes;
 
 import static goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes;
-import static gregtech.api.enums.Mods.NewHorizonsCoreMod;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeConstants.PRECISE_ASSEMBLER_CASING_TIER;
@@ -10,8 +9,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.dreammaster.item.NHItemList;
 import com.xir.NHUtilities.common.api.NHUCreativeTabs;
 import com.xir.NHUtilities.common.api.enums.WirelessHatchMore;
+import com.xir.NHUtilities.main.NHUtilities;
 import com.xir.NHUtilities.utils.CommonUtil;
 
 import gregtech.api.enums.GTValues;
@@ -19,7 +20,6 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 import tectech.thing.CustomItemList;
@@ -164,21 +164,7 @@ public class WirelessHatchRecipeOld {
 
         // region Dynamo
 
-        // dynamo 2A
-        ItemStack[] dynamoHatches_2A = { ItemList.Hatch_Dynamo_ULV.get(1), ItemList.Hatch_Dynamo_LV.get(1),
-            ItemList.Hatch_Dynamo_MV.get(1), ItemList.Hatch_Dynamo_HV.get(1), ItemList.Hatch_Dynamo_EV.get(1),
-            ItemList.Hatch_Dynamo_IV.get(1), ItemList.Hatch_Dynamo_LuV.get(1), ItemList.Hatch_Dynamo_ZPM.get(1),
-            ItemList.Hatch_Dynamo_UV.get(1), ItemList.Hatch_Dynamo_UHV.get(1), ItemList.Hatch_Dynamo_UEV.get(1),
-            ItemList.Hatch_Dynamo_UIV.get(1), ItemList.Hatch_Dynamo_UMV.get(1), ItemList.Hatch_Dynamo_UXV.get(1) };
-
-        ItemStack[] wirelessDynamoHatches_2A = { ItemList.Wireless_Dynamo_Energy_ULV.get(1),
-            ItemList.Wireless_Dynamo_Energy_LV.get(1), ItemList.Wireless_Dynamo_Energy_MV.get(1),
-            ItemList.Wireless_Dynamo_Energy_HV.get(1), ItemList.Wireless_Dynamo_Energy_EV.get(1),
-            ItemList.Wireless_Dynamo_Energy_IV.get(1), ItemList.Wireless_Dynamo_Energy_LuV.get(1),
-            ItemList.Wireless_Dynamo_Energy_ZPM.get(1), ItemList.Wireless_Dynamo_Energy_UV.get(1),
-            ItemList.Wireless_Dynamo_Energy_UHV.get(1), ItemList.Wireless_Dynamo_Energy_UEV.get(1),
-            ItemList.Wireless_Dynamo_Energy_UIV.get(1), ItemList.Wireless_Dynamo_Energy_UMV.get(1),
-            ItemList.Wireless_Dynamo_Energy_UXV.get(1) };
+        // GTNH 2.9 removed the wireless dynamos (#180). Only registered NHU pairs are safe to read.
 
         // dynamo 4A
         ItemStack[] dynamoHatches_4A = { CustomItemList.eM_dynamoMulti4_IV.get(1),
@@ -305,14 +291,8 @@ public class WirelessHatchRecipeOld {
             ItemList.Circuit_Parts_Crystal_Chip_Master.get(32), ItemList.Circuit_Parts_Crystal_Chip_Master.get(48),
             ItemList.Circuit_Parts_Crystal_Chip_Master.get(64), };
 
-        ItemStack[] calInput_4 = { GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedDiamondCrystalChip", 1),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedDiamondCrystalChip", 1),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedDiamondCrystalChip", 2),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedDiamondCrystalChip", 4),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedDiamondCrystalChip", 8),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedManyullynCrystalChip", 2),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedManyullynCrystalChip", 8),
-            GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedManyullynCrystalChip", 16) };
+        ItemStack[] calInput_4 = { diamond(1), diamond(1), diamond(2), diamond(4), diamond(8), manyullyn(2),
+            manyullyn(8), manyullyn(16) };
 
         Integer[] energySkip = { 0, 4, 4, 4, 5, 6, 7, 8, 9, 10, 11 };
         ItemStack[][] energyHatchAll = { energyHatches_2A, energyHatches_4A, energyHatches_16A, energyHatches_64A,
@@ -323,14 +303,14 @@ public class WirelessHatchRecipeOld {
             wirelessEnergyHatches_1024A, wirelessEnergyHatches_4096A, wirelessEnergyHatches_16384A,
             wirelessEnergyHatches_65536A, wirelessEnergyHatches_262144A, wirelessEnergyHatches_1048576A };
 
-        Integer[] dynamoSkip = { 0, 5, 5, 5, 5, 6, 7, 8, 9, 10, 11 };
-        ItemStack[][] dynamoHatchAll = { dynamoHatches_2A, dynamoHatches_4A, dynamoHatches_16A, dynamoHatches_64A,
-            dynamoHatches_256A, dynamoHatches_1024A, dynamoHatches_4096A, dynamoHatches_16384A, dynamoHatches_65536A,
-            dynamoHatches_262144A, dynamoHatches_1048576A };
-        ItemStack[][] wirelessDynamoHatchAll = { wirelessDynamoHatches_2A, wirelessDynamoHatches_4A,
-            wirelessDynamoHatches_16A, wirelessDynamoHatches_64A, wirelessDynamoHatches_256A,
-            wirelessDynamoHatches_1024A, wirelessDynamoHatches_4096A, wirelessDynamoHatches_16384A,
-            wirelessDynamoHatches_65536A, wirelessDynamoHatches_262144A, wirelessDynamoHatches_1048576A };
+        Integer[] dynamoSkip = { 5, 5, 5, 5, 6, 7, 8, 9, 10, 11 };
+        ItemStack[][] dynamoHatchAll = { dynamoHatches_4A, dynamoHatches_16A, dynamoHatches_64A, dynamoHatches_256A,
+            dynamoHatches_1024A, dynamoHatches_4096A, dynamoHatches_16384A, dynamoHatches_65536A, dynamoHatches_262144A,
+            dynamoHatches_1048576A };
+        ItemStack[][] wirelessDynamoHatchAll = { wirelessDynamoHatches_4A, wirelessDynamoHatches_16A,
+            wirelessDynamoHatches_64A, wirelessDynamoHatches_256A, wirelessDynamoHatches_1024A,
+            wirelessDynamoHatches_4096A, wirelessDynamoHatches_16384A, wirelessDynamoHatches_65536A,
+            wirelessDynamoHatches_262144A, wirelessDynamoHatches_1048576A };
 
         // add to nhu wireless things CreativeTab
         if (CommonUtil.isClientSide()) {
@@ -367,24 +347,13 @@ public class WirelessHatchRecipeOld {
                 calInput_4);
         }
 
-        var indalloy140 = FluidRegistry.getFluid("molten.indalloy140");
-
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                allSensor[WirelessHatchMore.energyMulti_UMV_4194304.aTier],
-                calInput_2[WirelessHatchMore.energyMulti_UMV_4194304.aTier],
-                CustomItemList.eM_energyTunnel8_UMV.get(1),
-                GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedManyullynCrystalChip", 64))
-            .fluidInputs(
-                Materials.Radon.getGas(16000),
-                Materials.Polytetrafluoroethylene.getMolten(16000),
-                new FluidStack(indalloy140, 21 * 144),
-                Materials.BorosilicateGlass.getMolten(21 * 144L))
-            .itemOutputs(WirelessHatchMore.energyMulti_UMV_4194304.get(1))
-            .duration(60 * SECONDS)
-            .eut(TierEU.RECIPE_UMV)
-            .metadata(PRECISE_ASSEMBLER_CASING_TIER, 1)
-            .addTo(preciseAssemblerRecipes);
+        int tier = WirelessHatchMore.energyMulti_UMV_4194304.aTier;
+        precise(
+            allSensor[tier],
+            calInput_2[tier],
+            CustomItemList.eM_energyTunnel8_UMV.get(1),
+            WirelessHatchMore.energyMulti_UMV_4194304.get(1),
+            TierEU.RECIPE_UMV);
 
         GTValues.RA.stdBuilder()
             .itemInputs(
@@ -420,37 +389,74 @@ public class WirelessHatchRecipeOld {
             .addTo(assemblerRecipes);
     }
 
+    private static ItemStack diamond(int count) {
+        return NHItemList.EngravedDiamondCrystalChip.get(count);
+    }
+
+    private static ItemStack manyullyn(int count) {
+        return NHItemList.EngravedManyullynCrystalChip.get(count);
+    }
+
+    private static boolean valid(ItemStack... stacks) {
+        for (ItemStack stack : stacks) {
+            if (stack == null || stack.getItem() == null || stack.stackSize <= 0) return false;
+        }
+        return true;
+    }
+
+    private static void precise(ItemStack sensor, ItemStack component, ItemStack hatch, ItemStack output, long eu) {
+        var indalloy = FluidRegistry.getFluid("molten.indalloy140");
+        ItemStack chip = manyullyn(64);
+        FluidStack radon = Materials.Radon.getGas(16000);
+        FluidStack ptfe = Materials.Polytetrafluoroethylene.getMolten(16000);
+        FluidStack glass = Materials.BorosilicateGlass.getMolten(21 * 144L);
+        if (
+            !valid(sensor, component, hatch, chip, output) || indalloy == null
+                || radon == null
+                || ptfe == null
+                || glass == null
+        ) {
+            NHUtilities.LOG.warn("Skipping incomplete old precise wireless hatch recipe for {}", output);
+            return;
+        }
+        GTValues.RA.stdBuilder()
+            .itemInputs(sensor, component, hatch, chip)
+            .fluidInputs(radon, ptfe, new FluidStack(indalloy, 21 * 144), glass)
+            .itemOutputs(output)
+            .duration(60 * SECONDS)
+            .eut(eu)
+            .metadata(PRECISE_ASSEMBLER_CASING_TIER, 1)
+            .addTo(preciseAssemblerRecipes);
+    }
+
     private static void recipeArc(ItemStack[] input, ItemStack[] output, int offsetID, ItemStack[] allSensor,
         ItemStack[] calInput_2, ItemStack[] calInput_3, ItemStack[] calInput_4) {
-        var indalloy140 = FluidRegistry.getFluid("molten.indalloy140");
         for (int i = 0; i < input.length; i++) {
             var offset = i + offsetID;
 
             if (offset <= 7) {
+                FluidStack radon = Materials.Radon.getGas(8000);
+                if (
+                    radon == null || !valid(
+                        allSensor[offset],
+                        calInput_2[offset],
+                        input[i],
+                        calInput_3[offset],
+                        calInput_4[offset],
+                        output[i])
+                ) {
+                    NHUtilities.LOG.warn("Skipping incomplete old assembler wireless hatch recipe at tier {}", offset);
+                    continue;
+                }
                 GTValues.RA.stdBuilder()
                     .itemInputs(allSensor[offset], calInput_2[offset], input[i], calInput_3[offset], calInput_4[offset])
-                    .fluidInputs(Materials.Radon.getGas(8000))
+                    .fluidInputs(radon)
                     .itemOutputs(output[i])
                     .duration(60 * SECONDS)
                     .eut(TierEU.RECIPE_EV)
                     .addTo(assemblerRecipes);
             } else {
-                GTValues.RA.stdBuilder()
-                    .itemInputs(
-                        allSensor[offset],
-                        calInput_2[offset],
-                        input[i],
-                        GTModHandler.getModItem(NewHorizonsCoreMod.ID, "item.EngravedManyullynCrystalChip", 64))
-                    .fluidInputs(
-                        Materials.Radon.getGas(16000),
-                        Materials.Polytetrafluoroethylene.getMolten(16000),
-                        new FluidStack(indalloy140, 21 * 144),
-                        Materials.BorosilicateGlass.getMolten(21 * 144L))
-                    .itemOutputs(output[i])
-                    .duration(60 * SECONDS)
-                    .eut(TierEU.ZPM)
-                    .metadata(PRECISE_ASSEMBLER_CASING_TIER, 1)
-                    .addTo(preciseAssemblerRecipes);
+                precise(allSensor[offset], calInput_2[offset], input[i], output[i], TierEU.ZPM);
             }
         }
     }

@@ -37,6 +37,9 @@ public final class TexturesSets {
 
     // region Wireless Tex
     private static final String WIRELESS_DIR = RESOURCE_PATH + "Wireless/";
+    // GT 2.7.4 used the same untinted animated overlay for ULV and LV.
+    public static final ITexture LEGACY_DYNAMO = TextureFactory
+        .of(Textures.BlockIcons.custom(WIRELESS_DIR + "OVERLAY_LEGACY_DYNAMO"), new short[] { 255, 255, 255, 0 });
     public static final IIconContainer OVERLAY_WIRELESS_256A = Textures.BlockIcons
         .custom(WIRELESS_DIR + "OVERLAY_WIRELESS_256A");
     public static final IIconContainer OVERLAY_WIRELESS_1024A = Textures.BlockIcons

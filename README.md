@@ -2,6 +2,10 @@
 <p align="center"><em>A collection of utilities for GTNH modpack</em></p>
 <p align="center"><em>May be not-hard utilities for GTNH modpack</em></p>
 
+> **GTNH 2.9.x — Wireless Dynamos:** `enableRestoreOldWirelessDynamo` now defaults to `true` when absent. Existing settings are respected. Requires `enableWirelessHatchMore`. Match client and server settings and back up the world before disabling either option. Set `enableBanOriginalWirelessRecipes=false` to also enable the historical research route through UXV.
+>
+> **无线动力仓：** 新配置默认启用 2A 无线动力仓，已有的 `false` 不会被覆盖。客户端和服务端请保持配置一致，关闭恢复开关或无线仓总开关前先备份存档。2A 名称仅显示电压等级，实际额定电流不变。
+
 <p align="center">
   <a href="https://github.com/Keriils/NH-Utilities/releases">
     <img src="https://img.shields.io/github/v/release/Keriils/NH-Utilities" alt="Latest Release">

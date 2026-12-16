@@ -8,6 +8,7 @@ import java.util.Random;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.BlockEvent;
@@ -18,7 +19,6 @@ import com.xir.NHUtilities.utils.InventoryUtils;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import gregtech.api.metatileentity.BaseMetaTileEntity;
 import shukaro.warptheory.util.ChatHelper;
-import shukaro.warptheory.util.FormatCodes;
 
 @SuppressWarnings("unused")
 public class WarpWardRingEvent {
@@ -44,7 +44,7 @@ public class WarpWardRingEvent {
                 if (warpCounter == 0) {
                     ChatHelper.sendToPlayer(
                         player,
-                        FormatCodes.Purple.code + FormatCodes.Italic.code
+                        EnumChatFormatting.LIGHT_PURPLE.toString() + EnumChatFormatting.ITALIC
                             + StatCollector.translateToLocal("chat.nhutilities.1"));
                 } else {
                     int amount = random.nextInt(10) + 1;
@@ -55,7 +55,7 @@ public class WarpWardRingEvent {
                         Knowledge.setWarpCounter(name, 0);
                         ChatHelper.sendToPlayer(
                             player,
-                            FormatCodes.Purple.code + FormatCodes.Italic.code
+                            EnumChatFormatting.LIGHT_PURPLE.toString() + EnumChatFormatting.ITALIC
                                 + StatCollector.translateToLocal("chat.nhutilities.2"));
                     } else {
                         Knowledge.setWarpCounter(name, warpCounter - amount);
@@ -79,7 +79,7 @@ public class WarpWardRingEvent {
                     }
                     ChatHelper.sendToPlayer(
                         player,
-                        FormatCodes.Purple.code + FormatCodes.Italic.code
+                        EnumChatFormatting.LIGHT_PURPLE.toString() + EnumChatFormatting.ITALIC
                             + StatCollector.translateToLocal("chat.nhutilities.3"));
                 }
             }

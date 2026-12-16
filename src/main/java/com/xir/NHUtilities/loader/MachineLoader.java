@@ -40,6 +40,7 @@ import static com.xir.NHUtilities.common.api.enums.NHUItemList.Hatch_Energy_MAX;
 import static com.xir.NHUtilities.common.api.enums.NHUItemList.TCBlastFurnace;
 import static com.xir.NHUtilities.common.api.enums.NHUItemList.TestMachine;
 import static com.xir.NHUtilities.config.Config.enableEggMachine;
+import static com.xir.NHUtilities.config.Config.enableRestoreOldWirelessDynamo;
 import static com.xir.NHUtilities.config.Config.enableWirelessHatchMore;
 import static com.xir.NHUtilities.config.Config.wirelessHatchMetaIdOffset;
 import static com.xir.NHUtilities.main.ReferencedInfo.isDevEnvironment;
@@ -114,6 +115,7 @@ public class MachineLoader {
         var energyStr = trans("Hatch.wireless.energy.name");
         var dynamoStr = trans("Hatch.wireless.dynamo.name");
         for (WirelessHatchMore value : WirelessHatchMore.values()) {
+            if (value.isLegacyDynamo() && !enableRestoreOldWirelessDynamo) continue;
             if (
                 value.hatchType == HatchType.WirelessEnergyHatch
             ) value.set(
@@ -127,7 +129,9 @@ public class MachineLoader {
                 new MTEWirelessHatchDynamoMulti(
                     value.metaId,
                     value.toString(),
-                    getCN(value, dynamoStr),
+                    value.isLegacyDynamo()
+                        ? String.format(trans("Hatch.wireless.dynamo.nocurrent.name"), VN[value.aTier])
+                        : getCN(value, dynamoStr),
                     value.aTier,
                     value.aAmperes));
         }

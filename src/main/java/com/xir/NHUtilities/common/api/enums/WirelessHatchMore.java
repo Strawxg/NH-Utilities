@@ -14,7 +14,7 @@ import com.xir.NHUtilities.common.api.interfaces.IRegisterProvider;
 import com.xir.NHUtilities.utils.CommonUtil;
 import com.xir.NHUtilities.utils.RegisterUtil;
 
-import gregtech.api.util.GTLog;
+import gregtech.GTLoggers;
 
 @SuppressWarnings({ "unused", "UnusedReturnValue" })
 public enum WirelessHatchMore implements IItemContainer {
@@ -141,6 +141,23 @@ public enum WirelessHatchMore implements IItemContainer {
     energyMulti_HV_16           (   107,    3,      16,         HatchType.WirelessEnergyHatch),
     energyMulti_HV_64           (   108,    3,      64,         HatchType.WirelessEnergyHatch),
 
+    // 121..134 are reserved by MachineLoader for non-wireless hatches.
+    dynamoMulti_ULV_2           (   135,    0,      2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_LV_2            (   136,    1,      2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_MV_2            (   137,    2,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_HV_2            (   138,    3,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_EV_2            (   139,    4,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_IV_2            (   140,    5,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_LuV_2           (   141,    6,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_ZPM_2           (   142,    7,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UV_2            (   143,    8,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UHV_2           (   144,    9,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UEV_2           (   145,    10,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UIV_2           (   146,    11,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UMV_2           (   147,    12,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_UXV_2           (   148,    13,     2,          HatchType.WirelessDynamoHatch),
+    dynamoMulti_MAX_2           (   149,    14,     2,          HatchType.WirelessDynamoHatch),
+
     // spotless:on
     // endregion
     ;
@@ -154,6 +171,10 @@ public enum WirelessHatchMore implements IItemContainer {
     public final int aTier;
     public final int aAmperes;
     public final HatchType hatchType;
+
+    public boolean isLegacyDynamo() {
+        return hatchType == HatchType.WirelessDynamoHatch && aAmperes == 2;
+    }
 
     WirelessHatchMore(int aID, int aTier, int aAmperes, HatchType hatchType) {
         this.metaId = 25100 + aID + wirelessHatchMetaIdOffset;
@@ -192,8 +213,7 @@ public enum WirelessHatchMore implements IItemContainer {
     public ItemStack get(int aAmount) {
         sanityCheck();
         if (CommonUtil.isStackInvalid(mStack)) {
-            GTLog.out.println("Object in the ItemList is null at:");
-            new NullPointerException().printStackTrace(GTLog.out);
+            GTLoggers.GT_FML_LOGGER.error("Object in the ItemList is null at:", new NullPointerException());
             return CommonUtil.aErrorStack();
         }
         return CommonUtil.copyAmount(mStack, aAmount);
@@ -247,7 +267,8 @@ public enum WirelessHatchMore implements IItemContainer {
         if (mHasNotBeenSet)
             throw new IllegalAccessError("The Enum '" + name() + "' has not been set to an Item at this time!");
         if (mDeprecated && !mWarned) {
-            new Exception(this + " is now deprecated").printStackTrace(GTLog.err);
+            GTLoggers.GT_FML_LOGGER
+                .warn("A deprecated ItemList entry was accessed", new Exception(this + " is now deprecated"));
             mWarned = true;
         }
     }

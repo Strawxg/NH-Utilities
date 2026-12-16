@@ -1,5 +1,6 @@
 package com.xir.NHUtilities.common.machine.hatch;
 
+import static com.xir.NHUtilities.common.api.enums.TexturesSets.LEGACY_DYNAMO;
 import static com.xir.NHUtilities.common.api.enums.TexturesSets.getWirelessTex;
 import static com.xir.NHUtilities.utils.CommonUtil.trans;
 import static gregtech.api.enums.GTValues.V;
@@ -33,12 +34,19 @@ public class MTEWirelessHatchDynamoMulti extends MTEHatchDynamoMulti {
 
     @Override
     public String[] getDescription() {
-        return new String[] { EnumChatFormatting.GRAY + trans("Hatch.InfoData.desc.wireless.1"),
-            EnumChatFormatting.GRAY + trans("Hatch.InfoData.desc.wireless.2"), trans("nhu.logotype.gt.logo"),
-            EnumChatFormatting.GRAY + trans("Hatch.InfoData.desc.wireless.3")
+        long voltage = maxEUOutput();
+        long amps = maxAmperesOut();
+        return new String[] { EnumChatFormatting.GRAY + trans("Hatch.InfoData.dynamo.deposit"),
+            trans("nhu.logotype.gt.logo"),
+            EnumChatFormatting.GRAY + trans("Hatch.InfoData.dynamo.rating")
                 + EnumChatFormatting.YELLOW
-                + NumberFormatUtil.formatNumber(Amperes * V[mTier])
-                + EnumChatFormatting.RESET
+                + NumberFormatUtil.formatNumber(voltage)
+                + " V × "
+                + NumberFormatUtil.formatNumber(amps)
+                + " A",
+            EnumChatFormatting.GRAY + trans("Hatch.InfoData.dynamo.throughput")
+                + EnumChatFormatting.YELLOW
+                + NumberFormatUtil.formatNumber(voltage * amps)
                 + " EU/t" };
     }
 
@@ -103,12 +111,12 @@ public class MTEWirelessHatchDynamoMulti extends MTEHatchDynamoMulti {
     // region Texture
     @Override
     public ITexture[] getTexturesActive(ITexture aBaseTexture) {
-        return new ITexture[] { aBaseTexture, getWirelessTex(Amperes) };
+        return new ITexture[] { aBaseTexture, Amperes == 2 ? LEGACY_DYNAMO : getWirelessTex(Amperes) };
     }
 
     @Override
     public ITexture[] getTexturesInactive(ITexture aBaseTexture) {
-        return new ITexture[] { aBaseTexture, getWirelessTex(Amperes) };
+        return getTexturesActive(aBaseTexture);
     }
     // endregion
 }
